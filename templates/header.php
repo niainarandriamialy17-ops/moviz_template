@@ -1,4 +1,6 @@
 <?php
+session_start();
+?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -29,8 +31,12 @@
       </form>
 
       <div class="col-md-3 text-end">
+        <?php if (isset($_SESSION["nickname"])): ?>
+          <a href="register.php" class="btn btn-primary">Se déconnecter</a>
+        <?php else: ?>
         <a href="login.php" class="btn btn-outline-primary me-2">Login</a>
-        <a href="register.php" class="btn btn-primary">Sign-up</a>
+        <a href="register.php" class="btn btn-primary">S'inscrire</a>
+        <?php endif ?>
       </div>
     </header>
   </div>
